@@ -24,6 +24,30 @@
           "value": "这道问题研究偏心子图数最大的全体顶点是否总能同属一个块。偏心子图数由双点连通子图数在全体第二顶点上取最小值得到。该问题考察割点能否将这一中心顶点集分隔开。"
         }
       },
+      "review": {
+        "boundary_cases": "The second vertex may equal the first and all tied maximizers are included. Reachability after empty or singleton deletion is automatic, allowing singleton blocks and bridge edges.",
+        "correspondence": {
+          "conclusion": "For each graph in the domain the target chooses a common maximal no-cut connected subgraph whose vertex set contains all eccentric subgraph number maximizers.",
+          "correspondence": "Natural cardinality of the connected-subgraph subtype realizes the pair count, the infimum of the full natural range realizes the minimum, and comparison with every vertex realizes complete maximizer membership.",
+          "definitions": "Definition Three dot Twenty-Nine on page ten defines the two-vertex connected-subgraph count, its minimum over the second vertex, and the complete set of maximizers. Section One on page one defines cut vertices and blocks.",
+          "hypotheses": "The source works with finite simple connected undirected graphs. Lean models the finite vertex domain and uses graph connectivity, including nonemptiness.",
+          "reviewer": "site-review-NAGQx3H9wHpXODbnpV42hAafL_XHHbCxB8Jy9TLOosc",
+          "scope": "The scope is the standalone published question from Section Three, subsection Three. The single-vertex subgraph count in Conjecture Three dot Twenty-Five selects the different central set of Definition Three dot Twenty-Three.",
+          "source_statement": "The October 2021 first arXiv version states Question Three dot Thirty-Six on printed and PDF page eleven, asking whether the core vertices of a connected graph lie in a block."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, finite cardinality, natural infima, subgraph restriction, connectivity and maximality. The source interpretation uses the authors’ first arXiv version.",
+        "domains": "The vertex domain is a nonempty finite type with simple undirected graph structure. Subgraphs have actual vertex and edge sets, and counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "f6bcbd7b962c0bf54adad986cd36fe7025da8f7ce50558cff13e7358e01afbc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e194802b6b67830824080ea311d6242b2352dcfec16623d06249f2d2a01ffe60"
+        },
+        "nonvacuity": "Connectedness supplies a vertex and the whole graph supplies a counted subgraph for every pair. The minimum range is inhabited and the finite nonempty vertex domain has a maximizer.",
+        "preparer": "site-publication-628ce50685bf2c5ff6c31de688b7ae130946f7cc",
+        "reviewer": "site-review-NAGQx3H9wHpXODbnpV42hAafL_XHHbCxB8Jy9TLOosc",
+        "source_sha256": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1",
+        "target_digest": "01fb894347c5c047e8eb9a360014459ced153eaf1cf3422244670aa548bdaacf"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "628ce50685bf2c5ff6c31de688b7ae130946f7cc",
         "sha256": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01fb894347c5c047e8eb9a360014459ced153eaf1cf3422244670aa548bdaacf"
     }
   }
