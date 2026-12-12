@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a nonempty finite simple connected undirected graph.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $v,u\\in V(G)$, let $f_G(v,u)$ be the number of connected subgraphs of $G$ containing both $v$ and $u$. Count subgraphs by their vertex and edge sets, including single-vertex subgraphs.",
+      "id": "pair-count",
+      "lean_fragment": "    let pairCount : V → V → ℕ := fun v u =>\n      Nat.card {H : G.Subgraph // H.Connected ∧ ({v, u} : Set V) ⊆ H.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex $v\\in V(G)$, define its eccentric subgraph number and the set of core vertices by\n$$\n\\epsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u),\n\\qquad\nC(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ \\epsilon_G(w)\\le \\epsilon_G(v)\\}.\n$$\nThe minimum includes the choice $u=v$.",
+      "id": "eccentric-minimum",
+      "lean_fragment": "    let eccentricSubgraphNumber : V → ℕ := fun v =>\n      sInf (Set.range (pairCount v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ \\epsilon_G(w)\\le \\epsilon_G(v)\\}.",
+      "id": "all-maximizers",
+      "lean_fragment": "    let coreVertices : Set V :=\n      {v | ∀ w : V, eccentricSubgraphNumber w ≤ eccentricSubgraphNumber v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A block of $G$ is an inclusion-maximal connected subgraph with no cut vertex. After deleting any vertex of such a subgraph, any two remaining vertices must still be joined by a path in the remaining subgraph. This convention admits a singleton block and a bridge-edge block.",
+      "id": "block-and-deletion",
+      "lean_fragment": "    let noCut : G.Subgraph → Prop := fun H =>\n      H.Connected ∧ ∀ z : V, (H.induce (H.verts ∩ ({z}ᶜ : Set V))).Preconnected\n    ∃ B : G.Subgraph, Maximal noCut B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such graph $G$ have a block $B$ with $C(G)\\subseteq V(B)$?",
+      "id": "one-common-block",
+      "lean_fragment": "    ∃ B : G.Subgraph, Maximal noCut B ∧ coreVertices ⊆ B.verts",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-628ce50685bf2c5ff6c31de688b7ae130946f7cc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that in every nonempty finite simple connected undirected graph a single block contains all vertices that maximize the eccentric subgraph number. It counts actual subgraphs, retains ties, and uses maximal connected subgraphs without cut vertices.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra posed this question in their 2021 preprint Some new central parts of connected graphs. Their definition of the eccentric subgraph number and their graph and block conventions determine its scope.",
+      "motivation": "The eccentric subgraph number of a vertex is the smallest count of connected subgraphs containing it and a second vertex, as the second vertex ranges over the entire graph. The question asks how tightly the vertices with the largest such number are grouped.",
+      "statement": "For each vertex $v\\in V(G)$, define its eccentric subgraph number and the set of core vertices by\n$$\n\\epsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u),\n\\qquad\nC(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ \\epsilon_G(w)\\le \\epsilon_G(v)\\}.\n$$\nThe minimum includes the choice $u=v$. Does every such graph $G$ have a block $B$ with $C(G)\\subseteq V(B)$?",
+      "title": "Do the core vertices defined by eccentric subgraph counts lie in one block?"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述任意非空有限简单连通无向图中都存在一个块，包含所有偏心子图数达到最大值的顶点。连通子图按顶点和边区分，保留并列最大点，块按无割点连通子图的包含关系取极大。",
+      "credit": "Dinesh Pandey 与 Kamal Lochan Patra 在二〇二一年的预印本《连通图的一些新的中心部分》中提出此题，并给出偏心子图数、核心顶点及块的定义。",
+      "motivation": "对一个顶点，遍取全图的第二顶点，统计同时包含这两个顶点的连通子图数，并取最小值，得到偏心子图数。作者问偏心子图数最大的全体顶点能否同属一个块。",
+      "statement": "对每个顶点 $v\\in V(G)$，定义其偏心子图数及全体核心顶点组成的集合\n$$\n\\epsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u),\n\\qquad\nC(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ \\epsilon_G(w)\\le \\epsilon_G(v)\\}.\n$$\n取最小值时包括 $u=v$。对每个这样的图 $G$，是否都存在一个块 $B$，使得 $C(G)\\subseteq V(B)$？",
+      "title": "按偏心子图数定义的核心顶点是否同属一个块？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001244-1A26-PandeyPatraEccentricSubgraphCoreVerticesInOneBlock",
+  "review_scope": {
+    "boundary_cases": "The second vertex may equal the first and all tied maximizers are included. Reachability after empty or singleton deletion is automatic, allowing singleton blocks and bridge edges.",
+    "correspondence": {
+      "conclusion": "For each graph in the domain the target chooses a common maximal no-cut connected subgraph whose vertex set contains all eccentric subgraph number maximizers.",
+      "correspondence": "Natural cardinality of the connected-subgraph subtype realizes the pair count, the infimum of the full natural range realizes the minimum, and comparison with every vertex realizes complete maximizer membership.",
+      "definitions": "Definition Three dot Twenty-Nine on page ten defines the two-vertex connected-subgraph count, its minimum over the second vertex, and the complete set of maximizers. Section One on page one defines cut vertices and blocks.",
+      "hypotheses": "The source works with finite simple connected undirected graphs. Lean models the finite vertex domain and uses graph connectivity, including nonemptiness.",
+      "reviewer": "site-review-NAGQx3H9wHpXODbnpV42hAafL_XHHbCxB8Jy9TLOosc",
+      "scope": "The scope is the standalone published question from Section Three, subsection Three. The single-vertex subgraph count in Conjecture Three dot Twenty-Five selects the different central set of Definition Three dot Twenty-Three.",
+      "source_statement": "The October 2021 first arXiv version states Question Three dot Thirty-Six on printed and PDF page eleven, asking whether the core vertices of a connected graph lie in a block."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, finite cardinality, natural infima, subgraph restriction, connectivity and maximality. The source interpretation uses the authors’ first arXiv version.",
+    "domains": "The vertex domain is a nonempty finite type with simple undirected graph structure. Subgraphs have actual vertex and edge sets, and counts are natural numbers.",
+    "nonvacuity": "Connectedness supplies a vertex and the whole graph supplies a counted subgraph for every pair. The minimum range is inhabited and the finite nonempty vertex domain has a maximizer.",
+    "preparer": "site-publication-628ce50685bf2c5ff6c31de688b7ae130946f7cc",
+    "reviewer": "site-review-NAGQx3H9wHpXODbnpV42hAafL_XHHbCxB8Jy9TLOosc",
+    "source_sha256": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1",
+    "target_digest": "01fb894347c5c047e8eb9a360014459ced153eaf1cf3422244670aa548bdaacf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Question Three dot Thirty-Six in Section Three, subsection Three, on page eleven. Definition Three dot Twenty-Nine is on page ten. The graph and block conventions appear in Section One on page one.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the block-containment question in their 2021 paper.",
+    "revision": "628ce50685bf2c5ff6c31de688b7ae130946f7cc",
+    "sha256": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1"
+  },
+  "source_digest": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1",
+  "sources": {
+    "README.md": {
+      "sha256": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    let pairCount : V → V → ℕ := fun v u =>\n      Nat.card {H : G.Subgraph // H.Connected ∧ ({v, u} : Set V) ⊆ H.verts}\n    let eccentricSubgraphNumber : V → ℕ := fun v =>\n      sInf (Set.range (pairCount v))\n    let coreVertices : Set V :=\n      {v | ∀ w : V, eccentricSubgraphNumber w ≤ eccentricSubgraphNumber v}\n    let noCut : G.Subgraph → Prop := fun H =>\n      H.Connected ∧ ∀ z : V, (H.induce (H.verts ∩ ({z}ᶜ : Set V))).Preconnected\n    ∃ B : G.Subgraph, Maximal noCut B ∧ coreVertices ⊆ B.verts\n",
+    "state": "preparing",
+    "target_digest": "01fb894347c5c047e8eb9a360014459ced153eaf1cf3422244670aa548bdaacf"
+  },
+  "target_id": "proposition"
+}

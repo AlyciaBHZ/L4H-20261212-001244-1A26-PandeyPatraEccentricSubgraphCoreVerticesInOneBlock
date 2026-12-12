@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connectivity premise rules out the empty graph and permits the one-vertex and two-vertex connected graphs.",
+      "clause": "graph-domain",
+      "conclusion": "Each graph in this domain must admit a single block covering its entire set of eccentric subgraph number maximizers.",
+      "definitions": "Mathlib SimpleGraph gives a symmetric, loopless adjacency relation on the chosen vertices.",
+      "dependencies": "This clause uses the Mathlib notions of a finite type, simple graph, and connected graph.",
+      "hypotheses": "Section One assumes finite simple connected undirected graphs. Graph connectivity in Lean includes nonemptiness.",
+      "nonvacuity": "A graph on a singleton vertex type with empty adjacency satisfies the connectivity premise.",
+      "quantifiers": "The outer universal quantifiers range over every finite vertex type and every simple graph on it.",
+      "scope_and_credit": "The graph conventions on page one apply to the authors’ Question Three dot Thirty-Six on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two vertices coincide the pair set is a singleton. A one-vertex subgraph can contribute in this case.",
+      "clause": "pair-count",
+      "conclusion": "The resulting natural number is precisely the two-vertex connected-subgraph count of Definition Three dot Twenty-Nine.",
+      "definitions": "Natural cardinality counts the subtype of connected subgraphs containing the pair. A subgraph retains its actual vertices and edges.",
+      "dependencies": "The count uses Mathlib subgraphs, vertex-subset membership, subgraph connectivity and natural cardinality.",
+      "hypotheses": "Both vertices belong to the same finite ambient graph. The objects counted satisfy connectivity in their own subgraph.",
+      "nonvacuity": "The connected ambient graph is itself a subgraph containing any given pair, so the counting subtype is inhabited.",
+      "quantifiers": "The count is defined for every ordered pair of vertices, with membership required for each member of the pair.",
+      "scope_and_credit": "Definition Three dot Twenty-Nine introduces the count and the proof of Theorem Three dot Thirty-Four explicitly transports vertices and edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes the equal-vertex choice, which is the only choice when the graph has one vertex.",
+      "clause": "eccentric-minimum",
+      "conclusion": "The minimum defines the eccentric subgraph number used to compare the first vertex with all other vertices.",
+      "definitions": "The infimum of the nonempty range of natural pair counts is its attained minimum.",
+      "dependencies": "This clause depends on the pair count and Mathlib set ranges and infima on natural numbers.",
+      "hypotheses": "The first argument is a vertex of the ambient graph, and every vertex is eligible as the second argument.",
+      "nonvacuity": "The first vertex supplies an explicit member of the range, and the range is finite since the vertex type is finite.",
+      "quantifiers": "For each fixed first vertex, the range covers the count at every second vertex in the ambient graph.",
+      "scope_and_credit": "The unrestricted minimum is specified in Definition Three dot Twenty-Nine on page ten of the authors’ preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When several vertices attain one maximum they all remain in scope. In a one-vertex graph the sole vertex is included.",
+      "clause": "all-maximizers",
+      "conclusion": "The set includes every vertex attaining the largest eccentric subgraph number, with ties included by the weak inequality.",
+      "definitions": "Core membership means the candidate’s eccentric subgraph number is at least as large as every competing value.",
+      "dependencies": "This clause uses the preceding eccentric subgraph number and the order on natural numbers.",
+      "hypotheses": "The ambient graph has finitely many vertices and is nonempty, and each vertex has a natural eccentric subgraph number.",
+      "nonvacuity": "A natural-valued function on a nonempty finite vertex set attains a maximum, giving at least one core vertex.",
+      "quantifiers": "For every candidate vertex the comparison tests every vertex of the graph, including the candidate itself.",
+      "scope_and_credit": "Definition Three dot Twenty-Nine supplies the maximizer set. Example Three dot Thirty-Three exhibits a different vertex from the maximizer of the single-vertex subgraph count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty deletion satisfies pairwise reachability vacuously. Deletion from a bridge edge leaves one vertex, which is reachable from itself.",
+      "clause": "block-and-deletion",
+      "conclusion": "The witness is a connected subgraph with no disconnecting vertex deletion, maximal among subgraphs with those properties.",
+      "definitions": "Deletion restricts the candidate’s actual vertices and edges to the remaining vertices. Maximality uses inclusion of subgraphs.",
+      "dependencies": "The clause uses Mathlib induced restriction of a subgraph, preconnectedness, and the subgraph order for maximality.",
+      "hypotheses": "The candidate is connected before deletion. Deleting an ambient vertex outside it leaves the candidate unchanged and preconnected.",
+      "nonvacuity": "A singleton subgraph satisfies the local no-cut predicate and the finite subgraph order admits maximal elements above such candidates.",
+      "quantifiers": "For each candidate subgraph and every ambient vertex, any two vertices left after deletion must be mutually reachable.",
+      "scope_and_credit": "Section One defines a block by maximality and absence of a cut vertex. The frozen manuscript states the singleton and bridge-edge conventions explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single block must accommodate every tied maximizer, including the case when the core consists of both endpoints of a bridge edge.",
+      "clause": "one-common-block",
+      "conclusion": "The positive proposition asserts that all eccentric subgraph number maximizers of each graph belong to a single block.",
+      "definitions": "The chosen block has the preceding maximal no-cut property, and containment is membership in its vertex set.",
+      "dependencies": "The conclusion combines the eccentricity maximizer set with maximality under the local no-cut predicate.",
+      "hypotheses": "The statement assumes only the fixed graph domain. The counted subgraphs, maximum set, and block property are defined within that domain.",
+      "nonvacuity": "The graph’s nonempty finite vertex set ensures that the eccentricity maximizer set is inhabited.",
+      "quantifiers": "For each graph satisfying the ambient hypotheses there is one existentially quantified block which must contain every core vertex.",
+      "scope_and_credit": "Question Three dot Thirty-Six is a separate numbered question posed by Dinesh Pandey and Kamal Lochan Patra on page eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e194802b6b67830824080ea311d6242b2352dcfec16623d06249f2d2a01ffe60",
+  "repository": "lean4human/L4H-20261212-001244-1A26-PandeyPatraEccentricSubgraphCoreVerticesInOneBlock",
+  "reviewer_operation": "site-review-NAGQx3H9wHpXODbnpV42hAafL_XHHbCxB8Jy9TLOosc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Three dot Thirty-Six on page eleven, Definition Three dot Twenty-Nine on page ten and the graph and block conventions on page one account for the whole target. The clauses cover the domain, the actual pair count, the unrestricted minimum, every maximizer, the block conditions, and the one common witness. Both published-language statements match these obligations. Example Three dot Thirty-Three distinguishes the selected set from the single-vertex subgraph core used in Conjecture Three dot Twenty-Five.",
+  "source_digest": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1",
+  "target_id": "proposition"
+}
