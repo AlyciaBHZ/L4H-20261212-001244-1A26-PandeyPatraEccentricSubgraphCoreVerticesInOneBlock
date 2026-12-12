@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001244-1A26-PandeyPatraEccentricSubgraphCoreVerticesInOneBlock",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each vertex $v\\in V(G)$, define its eccentric subgraph number and the set of core vertices by\n$$\n\\epsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u),\n\\qquad\nC(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ \\epsilon_G(w)\\le \\epsilon_G(v)\\}.\n$$\nThe minimum includes the choice $u=v$. Does every such graph $G$ have a block $B$ with $C(G)\\subseteq V(B)$?",
+          "title": "Do the core vertices defined by eccentric subgraph counts lie in one block?",
+          "value": "The question asks whether one block always contains all vertices that maximize the minimum number of connected subgraphs containing that vertex and a second vertex. The minimum ranges over the entire vertex set. This tests whether a cut vertex can separate the vertices in this central set."
+        },
+        "zh": {
+          "statement": "对每个顶点 $v\\in V(G)$，定义其偏心子图数及全体核心顶点组成的集合\n$$\n\\epsilon_G(v)=\\min_{u\\in V(G)} f_G(v,u),\n\\qquad\nC(G)=\\{v\\in V(G)\\mid \\forall w\\in V(G),\\ \\epsilon_G(w)\\le \\epsilon_G(v)\\}.\n$$\n取最小值时包括 $u=v$。对每个这样的图 $G$，是否都存在一个块 $B$，使得 $C(G)\\subseteq V(B)$？",
+          "title": "按偏心子图数定义的核心顶点是否同属一个块？",
+          "value": "这道问题研究偏心子图数最大的全体顶点是否总能同属一个块。偏心子图数由双点连通子图数在全体第二顶点上取最小值得到。该问题考察割点能否将这一中心顶点集分隔开。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Question Three dot Thirty-Six in Section Three, subsection Three, on page eleven. Definition Three dot Twenty-Nine is on page ten. The graph and block conventions appear in Section One on page one.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the block-containment question in their 2021 paper.",
+        "revision": "628ce50685bf2c5ff6c31de688b7ae130946f7cc",
+        "sha256": "b763d6af4e51235b8fd11832e26e84e832558433ebb033aff4dba0066323c7c1"
+      },
+      "state": "preparing",
+      "target_digest": "01fb894347c5c047e8eb9a360014459ced153eaf1cf3422244670aa548bdaacf"
+    }
+  }
 }
